@@ -12,38 +12,50 @@ bool isSorted(const vector<int>& arr) {
 
 TEST(MergeSortTest, HandlesUnsortedArray) {
     vector<int> arr = {38, 27, 43, 3, 9, 82, 10};
+    vector<int> expected = arr;
+    std::sort(expected.begin(), expected.end());
     mergeSortIterative(arr);
-    EXPECT_TRUE(isSorted(arr));
+    EXPECT_EQ(arr, expected);
 }
 
 TEST(MergeSortTest, HandlesAlreadySortedArray) {
     vector<int> arr = {1, 2, 3, 4, 5};
+    vector<int> expected = arr;
+    std::sort(expected.begin(), expected.end());
     mergeSortIterative(arr);
-    EXPECT_TRUE(isSorted(arr));
+    EXPECT_EQ(arr, expected);
 }
 
 TEST(MergeSortTest, HandlesReverseSortedArray) {
     vector<int> arr = {5, 4, 3, 2, 1};
+    vector<int> expected = arr;
+    std::sort(expected.begin(), expected.end());
     mergeSortIterative(arr);
-    EXPECT_TRUE(isSorted(arr));
+    EXPECT_EQ(arr, expected);
 }
 
 TEST(MergeSortTest, HandlesDuplicates) {
     vector<int> arr = {4, 2, 2, 4, 1, 1};
+    vector<int> expected = arr;
+    std::sort(expected.begin(), expected.end());
     mergeSortIterative(arr);
-    EXPECT_TRUE(isSorted(arr));
+    EXPECT_EQ(arr, expected);
 }
 
 TEST(MergeSortTest, HandlesSingleElement) {
     vector<int> arr = {42};
+    vector<int> expected = arr;
+    std::sort(expected.begin(), expected.end());
     mergeSortIterative(arr);
-    EXPECT_TRUE(isSorted(arr));
+    EXPECT_EQ(arr, expected);
 }
 
 TEST(MergeSortTest, HandlesEmptyArray) {
     vector<int> arr = {};
+    vector<int> expected = arr;
+    std::sort(expected.begin(), expected.end());
     mergeSortIterative(arr);
-    EXPECT_TRUE(isSorted(arr));
+    EXPECT_EQ(arr, expected);
 }
 
 // --- Main entry point for Google Test ---

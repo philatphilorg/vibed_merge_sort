@@ -9,6 +9,8 @@ include(CTest)
 
 # Add source library
 add_library(merge_sort src/merge_sort.cpp)
+target_include_directories(merge_sort PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_compile_features(merge_sort PUBLIC cxx_std_17)
 
 # GoogleTest setup
 include(FetchContent)
